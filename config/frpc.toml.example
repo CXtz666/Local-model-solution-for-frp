@@ -1,0 +1,25 @@
+# frpc.toml.example — Sakura frp 客户端配置模板
+#
+# 方案 B 用 TCP 隧道（Sakura 不终止 TLS，只转发字节），
+# TLS 由你台式机上的反向代理（Caddy/nginx）用自有证书终止。
+#
+# 把占位符替换成你的真实值。
+
+[[proxies]]
+# 隧道名，自定义
+name = "strata-api"
+# 类型：TCP（关键！不要用 http/https，否则 Sakura 会插一张它自己的自签名证书）
+type = "tcp"
+# strata 监听的地址：
+#   - strata 只监听 127.0.0.1 → localIP = "127.0.0.1"
+#   - strata 监听局域网 IP     → localIP = "192.168.x.x"
+#   - strata 监听 0.0.0.0      → 两者皆可
+localIP = "127.0.0.1"
+# strata 的端口（注意：/v1 是路径，不是端口的一部分）
+localPort = 47831
+# 公网侧暴露的端口（Sakura 分配或你指定）
+remotePort = 44927
+
+# 可选：给隧道加个简单的 TCP 层健康检查
+# enableHealthCheck = true
+# healthCheckIntervalSeconds = 10

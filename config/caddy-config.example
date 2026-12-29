@@ -1,0 +1,22 @@
+# caddy-config.example — Caddy 反向代理：用自有证书终止 TLS，反代到 strata（方案 B）
+#
+# 前置：先跑 scripts/make-ca-and-cert.sh 拿到 fullchain.pem + server.key，
+#       放到下面的路径。frp TCP 隧道把公网流量送到 127.0.0.1:8443。
+#
+# 启动：caddy run --config Caddyfile
+
+{
+    # 关掉自动 HTTPS（我们用自己的证书，不用 Let's Encrypt）
+    auto_https disable_redirects
+}
+
+# 监听 frp TCP 隧道送进来的端口
+:8443 {
+    tls {
+        # 你的证书 + 私钥（由你的 CA 签发）
+        certificate /root/local-model-ca/fullchain.pem /root/local-model-ca/server.key
+    }
+
+    # 反代到 strata
+    reverse_proxy 127.0.0.1:47831
+}

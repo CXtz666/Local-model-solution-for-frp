@@ -1,0 +1,17 @@
+# 系统 / 编辑器垃圾
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# 证书与私钥——绝不能进仓库（CA 私钥、服务端私钥、临时证书）
+*.key
+*.pem
+local-model-ca/
+.env
+.env.*
+
+# 依赖目录
+node_modules/
